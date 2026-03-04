@@ -1,0 +1,33 @@
+{
+  "name": "shortcut-popup",
+  "version": "1.0.0",
+  "description": "Floating folder shortcut widget for Windows",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-packager . \"Shortcut Popup\" --platform=win32 --arch=x64 --out=release --overwrite --ignore=release --ignore=dist --ignore=find-lock.ps1 --ignore=clean-dist.ps1 --ignore=rename-dist.ps1"
+  },
+  "devDependencies": {
+    "@electron/packager": "^19.0.5",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.0.0"
+  },
+  "build": {
+    "appId": "com.shortcutpopup.app",
+    "productName": "Shortcut Popup",
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": "portable",
+      "icon": "icon.ico"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "renderer.js",
+      "styles.css"
+    ]
+  }
+}

@@ -1,0 +1,558 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background: transparent;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 13px;
+  color: #e2e8f0;
+  user-select: none;
+}
+
+#app-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* ─── Circle ──────────────────────────────────────────── */
+#circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  -webkit-app-region: drag;
+  transition: box-shadow 0.2s ease, transform 0.15s ease, opacity 0.15s ease;
+}
+
+#circle:hover {
+  box-shadow: 0 6px 28px rgba(99, 102, 241, 0.7), 0 4px 12px rgba(0, 0, 0, 0.4);
+  transform: scale(1.06);
+}
+
+#circle:active {
+  transform: scale(0.95);
+}
+
+.circle-icon {
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+  -webkit-app-region: no-drag;
+}
+
+/* ─── Panel ───────────────────────────────────────────── */
+#panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 230px;
+  background: #1a1b2e;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  opacity: 0;
+  transform: scale(0.92);
+  transform-origin: top left;
+  transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+  -webkit-app-region: no-drag;
+}
+
+#panel.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+#panel.hidden {
+  display: none;
+}
+
+/* Panel header */
+#panel-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 12px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(99, 102, 241, 0.08);
+  -webkit-app-region: drag;
+}
+
+.header-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  -webkit-app-region: no-drag;
+}
+
+#panel-title {
+  flex: 1;
+  font-weight: 600;
+  font-size: 13px;
+  color: #c7d2fe;
+  letter-spacing: 0.02em;
+  -webkit-app-region: no-drag;
+}
+
+#panel-header button {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  border: none;
+  background: rgba(255, 255, 255, 0.06);
+  color: #94a3b8;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, color 0.15s;
+  flex-shrink: 0;
+  -webkit-app-region: no-drag;
+}
+
+#panel-header button svg {
+  width: 14px;
+  height: 14px;
+}
+
+#btn-add:hover {
+  background: rgba(99, 102, 241, 0.3);
+  color: #a5b4fc;
+}
+
+#btn-close:hover {
+  background: rgba(239, 68, 68, 0.25);
+  color: #fca5a5;
+}
+
+/* Shortcuts list */
+#shortcuts-list {
+  list-style: none;
+  padding: 6px;
+  max-height: 320px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.1) transparent;
+}
+
+#shortcuts-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+#shortcuts-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#shortcuts-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 2px;
+}
+
+.shortcut-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.15s;
+  position: relative;
+  -webkit-app-region: no-drag;
+}
+
+.shortcut-item:hover {
+  background: rgba(99, 102, 241, 0.15);
+}
+
+.shortcut-item:active {
+  background: rgba(99, 102, 241, 0.25);
+}
+
+.shortcut-item-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.25), rgba(139, 92, 246, 0.25));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+}
+
+/* Broken shortcut: warning badge on icon */
+.shortcut-item.broken .shortcut-item-icon {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(220, 38, 38, 0.15));
+}
+
+.shortcut-item.broken .shortcut-item-icon::after {
+  content: '!';
+  position: absolute;
+  bottom: -3px;
+  right: -3px;
+  width: 13px;
+  height: 13px;
+  background: #f59e0b;
+  border-radius: 50%;
+  font-size: 9px;
+  font-weight: 700;
+  color: #1a1b2e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 13px;
+  text-align: center;
+}
+
+.shortcut-item.broken .shortcut-item-name {
+  color: #f87171;
+}
+
+.shortcut-item.broken .shortcut-item-path {
+  color: #ef4444;
+  opacity: 0.6;
+}
+
+.shortcut-item.broken:hover {
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.shortcut-item-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.shortcut-item-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.shortcut-item-name {
+  font-weight: 500;
+  font-size: 13px;
+  color: #e2e8f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.shortcut-item-path {
+  font-size: 10px;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 1px;
+}
+
+/* Empty state */
+#panel-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 20px;
+  gap: 8px;
+  color: #4b5563;
+}
+
+#panel-empty svg {
+  width: 36px;
+  height: 36px;
+  margin-bottom: 4px;
+}
+
+#panel-empty p {
+  font-size: 13px;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+#panel-empty span {
+  font-size: 11px;
+  color: #4b5563;
+  text-align: center;
+}
+
+#panel-empty.hidden {
+  display: none;
+}
+
+/* ─── Undo Toast ──────────────────────────────────────── */
+#undo-toast {
+  position: absolute;
+  bottom: 45px; /* sits above footer */
+  left: 8px;
+  right: 8px;
+  background: #2d2f4a;
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  border-radius: 9px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  z-index: 200;
+  overflow: hidden;
+  animation: toast-in 0.2s ease-out;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+#undo-toast.hidden {
+  display: none;
+}
+
+#undo-message {
+  flex: 1;
+  font-size: 12px;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#undo-btn {
+  background: rgba(99, 102, 241, 0.25);
+  border: 1px solid rgba(99, 102, 241, 0.4);
+  border-radius: 5px;
+  color: #a5b4fc;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: inherit;
+  padding: 3px 9px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s;
+  -webkit-app-region: no-drag;
+}
+
+#undo-btn:hover {
+  background: rgba(99, 102, 241, 0.4);
+  color: #c7d2fe;
+}
+
+#undo-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  background: rgba(99, 102, 241, 0.5);
+  border-radius: 0 0 9px 9px;
+  transition: width 4s linear;
+}
+
+/* ─── Panel Footer ────────────────────────────────────── */
+#panel-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 0 12px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.footer-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  cursor: default;
+}
+
+.footer-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.footer-label {
+  flex: 1;
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* Toggle switch */
+.toggle-switch {
+  width: 34px;
+  height: 20px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s, border-color 0.2s;
+  -webkit-app-region: no-drag;
+}
+
+.toggle-switch.active {
+  background: #6366f1;
+  border-color: #6366f1;
+}
+
+.toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: white;
+  transition: transform 0.2s ease;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.toggle-switch.active .toggle-thumb {
+  transform: translateX(14px);
+}
+
+/* ─── Context Menu ────────────────────────────────────── */
+#context-menu {
+  position: fixed;
+  background: #252640;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9px;
+  padding: 5px;
+  z-index: 9999;
+  min-width: 150px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  -webkit-app-region: no-drag;
+}
+
+#context-menu.hidden {
+  display: none;
+}
+
+#context-menu div {
+  padding: 7px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12.5px;
+  color: #cbd5e1;
+  transition: background 0.12s;
+}
+
+#context-menu div:hover {
+  background: rgba(99, 102, 241, 0.2);
+  color: #e2e8f0;
+}
+
+#ctx-remove:hover {
+  background: rgba(239, 68, 68, 0.2) !important;
+  color: #fca5a5 !important;
+}
+
+.ctx-separator {
+  height: 1px !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  margin: 3px 4px !important;
+  padding: 0 !important;
+  cursor: default !important;
+  border-radius: 0 !important;
+}
+
+.ctx-separator:hover {
+  background: rgba(255, 255, 255, 0.07) !important;
+}
+
+/* ─── Rename Overlay ──────────────────────────────────── */
+#rename-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #1a1b2e;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  -webkit-app-region: no-drag;
+}
+
+#rename-overlay.hidden {
+  display: none;
+}
+
+#rename-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(99, 102, 241, 0.4);
+  border-radius: 7px;
+  padding: 7px 10px;
+  color: #e2e8f0;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+}
+
+#rename-input:focus {
+  border-color: #6366f1;
+  background: rgba(99, 102, 241, 0.1);
+}
+
+#rename-actions {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+#rename-actions button {
+  padding: 5px 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  font-family: inherit;
+  font-weight: 500;
+  transition: background 0.15s;
+  -webkit-app-region: no-drag;
+}
+
+#rename-cancel {
+  background: rgba(255, 255, 255, 0.07);
+  color: #94a3b8;
+}
+
+#rename-cancel:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+#rename-confirm {
+  background: #6366f1;
+  color: white;
+}
+
+#rename-confirm:hover {
+  background: #4f46e5;
+}
+
+/* ─── Utilities ───────────────────────────────────────── */
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+.hidden {
+  display: none !important;
+}
