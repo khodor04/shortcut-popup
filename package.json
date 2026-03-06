@@ -5,7 +5,8 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "build": "electron-packager . \"Shortcut Popup\" --platform=win32 --arch=x64 --out=release --overwrite --ignore=release --ignore=dist --ignore=find-lock.ps1 --ignore=clean-dist.ps1 --ignore=rename-dist.ps1"
+    "prebuild": "cmd /c taskkill /F /IM \"Shortcut Popup.exe\" 2>nul & cmd /c taskkill /F /IM electron.exe 2>nul & cmd /c rd /S /Q dist 2>nul & cmd /c exit 0",
+    "build": "electron-packager . \"Shortcut Popup\" --platform=win32 --arch=x64 --out=dist --overwrite --ignore=release --ignore=dist --ignore=node_modules --ignore=\\.gitignore --ignore=\\.claude"
   },
   "devDependencies": {
     "@electron/packager": "^19.0.5",
